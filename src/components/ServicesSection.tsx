@@ -13,6 +13,9 @@ import {
   calculateProjectEstimate,
   formatINR,
 } from '../utils/siteLogic';
+import { AnimatedNumber } from './AnimatedNumber';
+import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 type MotionMode = 'rise' | 'slide' | 'tilt';
 
@@ -211,11 +214,12 @@ export function ServicesSection() {
         <aside className="lg:col-span-4 lg:sticky lg:top-24 bg-[#111315] text-white rounded-2xl p-6 sm:p-7 space-y-6">
           <div className="space-y-1">
             <p className="text-xs font-medium text-[#A1A6AE]">Estimated Budget</p>
-            <p
-              data-testid="estimate-total"
-              className="font-display text-4xl font-bold tracking-tight text-white tabular-nums"
-            >
-              {formatINR(estimate.totalPrice)}
+            <p className="font-display text-4xl font-bold tracking-tight text-white tabular-nums">
+              <AnimatedNumber
+                value={estimate.totalPrice}
+                formatter={formatINR}
+                testId="estimate-total"
+              />
             </p>
             <p className="text-xs text-[#A1A6AE] tabular-nums">
               Approx. delivery in {estimate.estimatedDays} days
@@ -261,7 +265,7 @@ export function ServicesSection() {
             href={quoteHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#1D4ED8] text-white text-sm font-semibold hover:bg-[#2563EB] transition-colors"
+            className="btn-shimmer w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#1D4ED8] text-white text-sm font-semibold hover:bg-[#2563EB] transition-colors"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             Book on WhatsApp
@@ -352,15 +356,22 @@ export function ServicesSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PRICING_TIERS.map((tier) => (
-            <div
-              key={tier.name}
-              className={`rounded-2xl p-6 sm:p-7 border flex flex-col justify-between gap-6 ${
-                tier.highlighted
-                  ? 'bg-[#111315] text-white border-[#111315]'
-                  : 'bg-white text-[#111315] border-[#E2E2DE]'
-              }`}
-            >
+          {PRICING_TIERS.map((tier, idx) => (
+            <Reveal key={tier.name} delayMs={idx * 80}>
+              <SpotlightCard
+                maxTilt={3}
+                spotlightColor={
+                  tier.highlighted ? 'rgba(96, 165, 250, 0.16)' : 'rgba(29, 78, 216, 0.08)'
+                }
+                className="h-full rounded-2xl"
+              >
+                <div
+                  className={`h-full rounded-2xl p-6 sm:p-7 border flex flex-col justify-between gap-6 ${
+                    tier.highlighted
+                      ? 'bg-[#111315] text-white border-[#111315]'
+                      : 'bg-white text-[#111315] border-[#E2E2DE]'
+                  }`}
+                >
               <div className="space-y-4">
                 <div className="space-y-1">
                   <p
@@ -410,7 +421,7 @@ export function ServicesSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-colors ${
+                className={`btn-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-colors ${
                   tier.highlighted
                     ? 'bg-[#1D4ED8] text-white hover:bg-[#2563EB]'
                     : 'bg-[#F6F6F4] text-[#111315] hover:bg-[#111315] hover:text-white'
@@ -419,7 +430,9 @@ export function ServicesSection() {
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 Ask About {tier.name}
               </a>
-            </div>
+                </div>
+              </SpotlightCard>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -12,6 +12,8 @@ import {
 import { OWNER } from '../data/siteData';
 import { buildWhatsAppUrl, validateContactForm } from '../utils/siteLogic';
 import { copyTextToClipboard } from '../utils/clipboard';
+import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 interface ChannelCard {
   id: string;
@@ -118,14 +120,13 @@ export function ConnectSection() {
 
       {/* 4 Channel Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {CHANNELS.map((channel) => {
+        {CHANNELS.map((channel, idx) => {
           const Icon = channel.icon;
           const isCopied = copiedId === channel.id;
           return (
-            <article
-              key={channel.id}
-              className="rounded-2xl bg-white border border-[#E2E2DE] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5"
-            >
+            <Reveal key={channel.id} delayMs={idx * 70}>
+              <SpotlightCard maxTilt={3} className="h-full rounded-2xl">
+                <article className="h-full rounded-2xl bg-white border border-[#E2E2DE] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-shadow duration-200 hover:shadow-md">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="inline-flex items-center gap-2.5 text-[#111315]">
@@ -172,7 +173,9 @@ export function ConnectSection() {
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
-            </article>
+                </article>
+              </SpotlightCard>
+            </Reveal>
           );
         })}
       </div>

@@ -4,6 +4,8 @@ import { ArrowUpRight, Check, Copy, Heart, MessageCircle } from 'lucide-react';
 import { DONATION_AMOUNTS, MISSION_PILLARS, OWNER } from '../data/siteData';
 import { buildUpiPaymentUri, buildWhatsAppUrl, formatINR } from '../utils/siteLogic';
 import { copyTextToClipboard } from '../utils/clipboard';
+import { AnimatedNumber } from './AnimatedNumber';
+import { Reveal } from './Reveal';
 import { SafeImage } from './SafeImage';
 
 export function MissionSection() {
@@ -218,10 +220,16 @@ export function MissionSection() {
             <a
               data-testid="upi-pay-link"
               href={upiResult.uri}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#1D4ED8] text-white text-sm font-semibold hover:bg-[#1E40AF] transition-colors"
+              className="btn-shimmer inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#1D4ED8] text-white text-sm font-semibold hover:bg-[#1E40AF] transition-colors"
             >
               <Heart className="w-4 h-4" aria-hidden="true" />
-              {upiResult.amount ? `Donate ${formatINR(upiResult.amount)} via UPI` : 'Open UPI App'}
+              {upiResult.amount ? (
+                <span>
+                  Donate <AnimatedNumber value={upiResult.amount} formatter={formatINR} /> via UPI
+                </span>
+              ) : (
+                'Open UPI App'
+              )}
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
 
@@ -273,16 +281,18 @@ export function MissionSection() {
 
       {/* Where Support Goes */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4 border-t border-[#E2E2DE]">
-        {MISSION_PILLARS.map((pillar) => (
-          <div key={pillar.index} className="space-y-2.5 pt-4">
-            <p className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
-              {pillar.index}
-            </p>
-            <h3 className="font-display text-xl font-bold tracking-tight text-[#111315]">
-              {pillar.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-[#45484E]">{pillar.description}</p>
-          </div>
+        {MISSION_PILLARS.map((pillar, idx) => (
+          <Reveal key={pillar.index} delayMs={idx * 80}>
+            <div className="space-y-2.5 pt-4">
+              <p className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
+                {pillar.index}
+              </p>
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#111315]">
+                {pillar.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-[#45484E]">{pillar.description}</p>
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>
